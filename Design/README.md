@@ -1,8 +1,8 @@
-# Design et maquettes
+# Design and mockups
 
-Ce dossier regroupe les éléments de conception de l'interface de **Guild Lottery**.
+This folder contains the approved visual references for **Guild Lottery**.
 
-- `Maquettes/` : wireframes, maquettes et prototypes.
-- `Images/` : images de conception validées et ressources graphiques de référence.
+- `Maquettes/`: interface mockups and prototypes.
+- `Images/`: approved design images and graphical reference assets.
 
-Les images de ce dossier sont conservées comme références. Les copies destinées à l'addon seront intégrées ultérieurement dans `GuildLottery/Textures/`.
+The original images in this folder are preserved unchanged. Runtime copies used by the addon are placed in `GuildLottery/Textures/`.

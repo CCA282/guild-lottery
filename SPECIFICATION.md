@@ -1,104 +1,120 @@
-# Guild Lottery – Spécification
+# Guild Lottery - Specification
 
-Version 0.1 · 17 décembre 2026 · Brouillon à valider
+Version 0.2 · 18 December 2026
 
-## 1. Cadre
+## 1. Scope
 
-Addon pour World of Warcraft Forever (API moderne, interface 16001) permettant d’organiser des tombolas de guilde payées en or par courrier. La référence visuelle est le jeu des huit maquettes. Les libellés sont en français.
+Guild Lottery is an addon for World of Warcraft Forever (Interface 16001). Its long-term purpose is to let guilds organize lotteries funded with in-game gold sent through the mailbox.
 
-## 2. Rôles et droits
+The first development iteration is intentionally limited to the graphical interface and basic addon settings. It does not implement any lottery business logic.
 
-| Action | Créateur | Autre maître de guilde ou officier | Membre |
+## 2. Current implementation
+
+- Addon folder: `GuildLottery/`.
+- English user interface.
+- Main window with a frame, a close button, a dice icon in the upper-left corner, and three tabs.
+- The tabs are currently empty:
+  - Lottery
+  - Administration
+  - History
+- A draggable minimap button.
+- A system setting to show or hide the minimap button.
+- The slash command `/guildlottery` opens or closes the main window.
+
+No ticket handling, payments, refunds, drawing, permissions, persistence of lottery data, or guild communication is implemented in this iteration.
+
+## 3. Planned roles and permissions
+
+| Action | Lottery creator | Other guild master/officer | Member |
 | --- | --- | --- | --- |
-| Voir la tombola et l’historique | Oui | Oui | Oui |
-| Demander un ticket | Non | Oui | Oui |
-| Créer une tombola | Oui, s’il est maître de guilde ou officier | Oui | Non |
-| Valider, refuser, rembourser | Oui | Non | Non |
-| Fermer, tirer, clôturer | Oui | Non | Non |
-| Annuler la tombola | Oui | Non | Non |
+| View the lottery and history | Yes | Yes | Yes |
+| Request a ticket | No | Yes | Yes |
+| Create a lottery | Yes, if guild master or officer | Yes | No |
+| Validate, reject, or refund tickets | Yes | No | No |
+| Close, draw, and finalize | Yes | No | No |
+| Cancel the lottery | Yes | No | No |
 
-Le créateur reçoit l’or : lui seul peut donc constater les paiements. Une seule tombola peut être active à la fois par guilde.
+The lottery creator receives the gold and is therefore the only person who can verify payments. Only one lottery can be active per guild.
 
-Les droits suivent les grades de guilde. Le maître de guilde est le rang 0. Le grade « officier » est par défaut le rang situé juste en dessous, et reste réglable dans les options par le maître de guilde. Le créateur d’une tombola ne peut pas y participer.
+Guild permissions follow guild ranks. The guild master is rank 0. The officer rank defaults to the rank immediately below the guild master and can be configured by the guild master. The lottery creator cannot participate in their own lottery.
 
-## 3. Navigation
+## 4. Planned navigation
 
-Trois onglets : **Tombola**, **Administrer** (maître de guilde et officiers uniquement) et **Historique**. Les écrans de tirage et de clôture des maquettes reprennent ces libellés et le titre « Administrer ».
+The interface will contain three tabs: **Lottery**, **Administration** (guild master and officers only), and **History**.
 
-## 4. Cycle d’une tombola
+## 5. Planned lottery lifecycle
 
-| Étape | Effet | Confirmation |
+| Step | Effect | Confirmation |
 | --- | --- | --- |
-| Créer | Saisie du nom, du prix, du maximum de tickets par joueur (3 par défaut) et de la description | Non |
-| Ouvrir | Les membres peuvent acheter | Non |
-| Fermer | Plus aucun achat ; les tickets en attente sont traités selon le §6 | Oui, avec le nombre de tickets en attente |
-| Tirage au sort | Un ticket validé est tiré au hasard, chaque ticket ayant la même chance | Oui |
-| Clôturer | Paiement du gain, archivage | Oui, avec le gagnant et les montants |
+| Create | Enter the name, ticket price, per-player ticket limit (3 by default), and description | No |
+| Open | Members can buy tickets | No |
+| Close | No further purchases; pending tickets are handled as described below | Yes, showing the number of pending tickets |
+| Draw | Select one validated ticket at random; every ticket has an equal chance | Yes |
+| Finalize | Record the prize payment and archive the lottery | Yes, showing the winner and amounts |
 
-Une étape franchie ne peut pas être annulée. Le tirage exige au moins un ticket validé.
+A completed step cannot be undone. A draw requires at least one validated ticket.
 
-## 5. Achat et validation d’un ticket
+## 6. Planned ticket purchase and validation
 
-1. Le joueur se place près d’une boîte aux lettres, l’ouvre et clique sur **Acheter un ticket**. L’addon affiche l’onglet d’envoi et pré-remplit le destinataire, l’objet (identifiant de la tombola) et le montant.
-2. Le joueur vérifie et clique sur **Envoyer**. Une fois l’envoi réussi, le ticket passe **en attente**.
-3. Blizzard prévoit 60 minutes de délai pour l’or envoyé à un autre joueur.
-4. Le créateur ouvre sa boîte aux lettres. L’addon reconnaît le courrier, récupère l’or et **valide** le ticket.
+1. The player opens a mailbox and clicks **Buy a ticket**. The addon prepares a message with the correct recipient, subject, and amount.
+2. The player checks the message and clicks **Send**. Once sent successfully, the ticket becomes pending.
+3. Blizzard applies a 60-minute delivery delay to gold sent to another player.
+4. The creator opens their mailbox. The addon recognizes the message, receives the gold, and validates the ticket.
 
-La limite par joueur compte les tickets validés et en attente. Affichage : « 1 validé, 1 en attente (2 / 3) ».
+The per-player limit includes both validated and pending tickets.
 
-Un montant incorrect, un objet non reconnu ou un dépassement de la limite n’est jamais validé automatiquement : le courrier est signalé au créateur, qui le renvoie.
+Incorrect amounts, unrecognized subjects, and limit violations must never be validated automatically. The creator is notified and returns the message.
 
-## 6. Refus, annulation et remboursement
+## 7. Planned rejection, cancellation, and refunds
 
-- **Refus :** le créateur refuse un ticket en attente. L’or est renvoyé à l’expéditeur et la place se libère.
-- **Annulation d’un ticket :** le créateur peut annuler un ticket validé avant le tirage, avec confirmation et remboursement.
-- **Courrier arrivé après la fermeture :** ticket refusé et remboursé, même s’il a été envoyé avant. La date d’arrivée fait foi, pas la date de lecture.
-- **Annulation de la tombola :** possible avant le tirage ; tous les tickets sont à rembourser.
+- **Rejection:** The creator rejects a pending ticket. The gold is returned to the sender and the ticket slot becomes available again.
+- **Ticket cancellation:** The creator can cancel a validated ticket before the draw, after confirmation, and issue a refund.
+- **Late delivery:** A message delivered after the lottery closes is rejected and refunded, even if it was sent before closing. Arrival time, not reading time, determines eligibility.
+- **Lottery cancellation:** The creator can cancel the lottery before the draw. All tickets must be refunded.
 
-Chaque remboursement reste listé « à rembourser » jusqu’à l’envoi effectif. La clôture est bloquée tant qu’il en reste.
+A refund remains listed as pending until the refund message is actually sent. Finalization is blocked while refunds remain outstanding.
 
-## 7. Boîte aux lettres
+## 8. Planned mailbox behavior
 
-Acheter, valider, rembourser et verser le gain exigent une boîte aux lettres ouverte. Sinon, le bouton est grisé avec le message : « Aucune boîte aux lettres ouverte. Approchez-vous d’une boîte et ouvrez-la. »
+Buying, validating, refunding, and paying out require an open mailbox. Otherwise, the relevant action is disabled and the addon displays a message explaining that the player must open a mailbox.
 
-L’addon ne peut pas ouvrir la boîte à la place du joueur. Dès qu’elle est ouverte, il pré-remplit le courrier (achat, remboursement, gain) et le joueur clique sur **Envoyer**. Si la récupération automatique de l’or échoue, l’addon désigne le courrier à ouvrir et valide le ticket une fois l’or reçu.
+The addon cannot open a mailbox for the player. Once the mailbox is open, it prepares the message and the player clicks **Send**. If automatic gold collection fails, the addon identifies the message to open and validates the ticket once the gold has been received.
 
-## 8. Gain et banque de guilde
+## 9. Planned prize and guild bank split
 
-Le partage est fixe : 50 % au gagnant, 50 % à la banque de guilde. S’il reste une pièce de cuivre indivisible, elle va à la banque.
+The prize is split evenly: 50% to the winner and 50% to the guild bank. Any indivisible copper remainder goes to the guild bank.
 
-Après le tirage au sort, afin de pouvoir clôturer, on demande à l’organisateur de confirmer qu’il a envoyé le gain au gagnant et déposé l’autre part dans la banque de guilde.
+After the draw, the organizer must confirm that the prize was sent to the winner and the other share deposited in the guild bank before finalizing the lottery.
 
-## 9. Synchronisation et historique
+## 10. Planned synchronization and history
 
-Les joueurs connectés échangent les données par messages d’addon sur le canal de guilde :
+Connected players exchange data through addon messages on the guild channel.
 
-- **À chaque ouverture de l’addon**, il demande l’état à jour (tombola, tickets, historique).
-- **À chaque changement** (ouverture, ticket, validation, tirage), la mise à jour est diffusée aux connectés.
-- Le créateur fait référence. S’il est hors ligne, un autre joueur connecté transmet la version la plus récente qu’il possède.
-- L’écran affiche « Dernière mise à jour » avec la date. Les restrictions d’addons en instance peuvent retarder la synchronisation.
+- When the addon opens, it requests the latest state (lottery, tickets, and history).
+- Every change is broadcast to connected guild members.
+- The creator is the authoritative source. If they are offline, another connected player relays the latest version they have.
+- The interface displays the last update date. Instance addon restrictions may delay synchronization.
 
-L’onglet Historique montre la tombola en cours et les trois dernières clôturées, avec gagnant, gain et cagnotte.
+The History tab will show the current lottery and the three most recently completed lotteries, including the winner, prize, and total pot.
 
-## 10. Mode test
+## 11. Planned test mode
 
-La commande `/tombola test` active un mode simulation : droits d’administration, faux joueurs, faux courriers, arrivée instantanée ou tardive, fausse boîte aux lettres et banque de guilde. Aucun or n’est envoyé, rien n’est diffusé à la guilde et les données sont séparées des données réelles. Une bannière « MODE TEST » reste visible.
+The `/guildlottery test` command will enable a simulation mode with administrator permissions, fake players, fake mail, instant or delayed delivery, a simulated mailbox, and a simulated guild bank.
 
-## 11. Bouton de minicarte et options
+No gold is sent, no data is broadcast to the guild, and test data is kept separate from real data. A **TEST MODE** banner remains visible.
 
-Un petit bouton rond, placé au bord de la minicarte, ouvre et ferme l'addon. Il peut être déplacé autour de la carte et sa position est conservée.
+## 12. Minimap button and settings
 
-Dans **Options > AddOns > Guild Lottery**, une case « Afficher le bouton sur la minicarte » le masque ou l’affiche. La commande `/tombola` ouvre toujours l'addon.
+A small round button sits beside the minimap and opens or closes the addon. It can be dragged around the minimap, and its position is saved.
 
-## 12. Textures personnalisées
+In **Options > AddOns > Guild Lottery**, the **Show minimap button** checkbox controls its visibility. The slash command continues to work when the minimap button is hidden.
 
-L’interface utilise les images validées dans `Design/Images/`. Lors de l’implémentation, les ressources nécessaires à l’addon seront intégrées dans `Interface/AddOns/GuildLottery/Textures/`.
+## 13. Custom textures
 
-- Formats PNG ou JPG (TGA et BLP restent possibles).
-- Largeur et hauteur en puissances de deux (64, 256, 512, 1024…).
-- PNG pour ce qui demande de la transparence (boutons, tickets, icônes, cadres), JPG pour les fonds opaques.
-- L’extension du fichier figure dans le chemin appelé par le code.
-- Aucun texte dans les images : les libellés sont écrits par l’addon.
-- Si une image manque, une texture standard du jeu la remplace.
+Approved source images are stored in `Design/Images/`. Runtime copies used by the addon are stored in `GuildLottery/Textures/`.
 
-Images prévues : fond parchemin, bannière de titre, cadres, boutons et leurs états, tickets (vide, en attente, validé), icône de minicarte, médaille et trophée.
+- PNG or JPG formats are preferred; TGA and BLP are also possible.
+- PNG should be used for transparency; JPG should be used for opaque backgrounds.
+- File extensions must be included in texture paths.
+- Text should be rendered by the addon, not embedded in images.
+- A standard in-game texture should be used as a fallback if a custom image is missing.

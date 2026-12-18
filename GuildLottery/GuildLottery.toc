@@ -1,0 +1,11 @@
+## Interface: 16001
+## Title: Guild Lottery
+## Notes: Guild lottery interface
+## Author: CCA282
+## Version: 0.1.0
+## SavedVariables: GuildLotteryDB
+
+Core.lua
+MainFrame.lua
+Minimap.lua
+Options.lua

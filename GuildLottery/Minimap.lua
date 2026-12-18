@@ -1,0 +1,69 @@
+local addonName, addon = ...
+
+local BUTTON_SIZE = 32
+local MINIMAP_RADIUS = 80
+
+local function UpdateButtonPosition(button)
+    local angle = math.rad(addon.db.minimap.angle or 220)
+    local x = math.cos(angle) * MINIMAP_RADIUS
+    local y = math.sin(angle) * MINIMAP_RADIUS
+    button:ClearAllPoints()
+    button:SetPoint("CENTER", Minimap, "CENTER", x, y)
+end
+
+function addon:UpdateMinimapButton()
+    if not self.MinimapButton then
+        return
+    end
+
+    if self.db.minimap.hide then
+        self.MinimapButton:Hide()
+    else
+        self.MinimapButton:Show()
+        UpdateButtonPosition(self.MinimapButton)
+    end
+end
+
+function addon:CreateMinimapButton()
+    if self.MinimapButton then
+        self:UpdateMinimapButton()
+        return
+    end
+
+    local button = CreateFrame("Button", "GuildLotteryMinimapButton", Minimap)
+    button:SetSize(BUTTON_SIZE, BUTTON_SIZE)
+    button:SetFrameStrata("MEDIUM")
+    button:SetMovable(true)
+    button:EnableMouse(true)
+    button:RegisterForDrag("LeftButton")
+    button:RegisterForClicks("LeftButtonUp")
+    button:SetNormalTexture("Interface\\AddOns\\GuildLottery\\Textures\\minimap-icon.png")
+
+    local border = button:CreateTexture(nil, "OVERLAY")
+    border:SetAllPoints()
+    border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+
+    button:SetScript("OnClick", function()
+        addon:ToggleMainWindow()
+    end)
+
+    button:SetScript("OnDragStart", function(self)
+        self:LockHighlight()
+    end)
+
+    button:SetScript("OnDragStop", function(self)
+        self:UnlockHighlight()
+        local centerX, centerY = Minimap:GetCenter()
+        local cursorX, cursorY = GetCursorPosition()
+        local scale = UIParent:GetEffectiveScale()
+        cursorX, cursorY = cursorX / scale, cursorY / scale
+
+        local dx = cursorX - centerX
+        local dy = cursorY - centerY
+        addon.db.minimap.angle = math.deg(math.atan2(dy, dx))
+        UpdateButtonPosition(self)
+    end)
+
+    self.MinimapButton = button
+    self:UpdateMinimapButton()
+end

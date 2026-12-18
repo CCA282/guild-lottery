@@ -1,0 +1,30 @@
+name: Package Guild Lottery
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build addon package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Create installable ZIP
+        run: |
+          cd GuildLottery
+          zip -r "$GITHUB_WORKSPACE/GuildLottery-${GITHUB_SHA::7}.zip" .
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: GuildLottery-${{ github.sha }}
+          path: GuildLottery-${{ github.sha }}.zip
+          if-no-files-found: error
+          retention-days: 90
