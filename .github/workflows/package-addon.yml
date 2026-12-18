@@ -1,17 +1,20 @@
-name: Packager l'addon
+name: Publier TombolaGuilde
 
 on:
   push:
     branches:
       - main
+    paths:
+      - "TombolaGuilde/**"
+      - ".github/workflows/package-addon.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  package:
-    name: Générer le ZIP de l'addon
+  package-and-release:
+    name: Construire et publier la dernière version
     runs-on: ubuntu-latest
 
     steps:
@@ -24,10 +27,15 @@ jobs:
           zip -r dist/TombolaGuilde.zip TombolaGuilde \
             -x "TombolaGuilde/.gitkeep" "TombolaGuilde/Textures/.gitkeep"
 
-      - name: Publier le ZIP comme artefact
-        uses: actions/upload-artifact@v4
+      - name: Publier la Release GitHub
+        uses: softprops/action-gh-release@v2
         with:
-          name: TombolaGuilde
-          path: dist/TombolaGuilde.zip
-          if-no-files-found: error
-          retention-days: 30
+          tag_name: v1.0.${{ github.run_number }}
+          name: TombolaGuilde v1.0.${{ github.run_number }}
+          body: |
+            Nouvelle version de TombolaGuilde pour WoW Forever.
+
+            Téléchargez **TombolaGuilde.zip**, puis extrayez le dossier `TombolaGuilde` dans `World of Warcraft/_classic_/Interface/AddOns/`.
+          files: dist/TombolaGuilde.zip
+          generate_release_notes: true
+          make_latest: true
