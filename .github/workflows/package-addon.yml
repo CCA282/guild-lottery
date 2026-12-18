@@ -24,8 +24,11 @@ jobs:
       - name: Préparer le paquet
         run: |
           mkdir -p dist
-          zip -r dist/TombolaGuilde.zip TombolaGuilde \
-            -x "TombolaGuilde/.gitkeep" "TombolaGuilde/Textures/.gitkeep"
+          zip -r dist/TombolaGuilde.zip \
+            TombolaGuilde/TombolaGuilde.toc \
+            TombolaGuilde/*.lua \
+            TombolaGuilde/Textures \
+            -x "*/.gitkeep"
 
       - name: Publier la Release GitHub
         uses: softprops/action-gh-release@v2
@@ -35,7 +38,9 @@ jobs:
           body: |
             Nouvelle version de TombolaGuilde pour WoW Forever.
 
-            Téléchargez **TombolaGuilde.zip**, puis extrayez le dossier `TombolaGuilde` dans `World of Warcraft/_classic_/Interface/AddOns/`.
+            Le ZIP contient uniquement les fichiers nécessaires à l'installation : le fichier TOC, les fichiers Lua et les textures de l'addon.
+
+            Extrayez le dossier `TombolaGuilde` dans `World of Warcraft/_classic_/Interface/AddOns/`.
           files: dist/TombolaGuilde.zip
           generate_release_notes: true
           make_latest: true
