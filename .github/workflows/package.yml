@@ -16,15 +16,16 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Create installable ZIP
+      - name: Read addon version
+        id: version
         run: |
-          cd GuildLottery
-          zip -r "$GITHUB_WORKSPACE/GuildLottery-${GITHUB_SHA}.zip" .
+          VERSION=$(awk -F': ' '/## Version:/ {print $2}' GuildLottery/GuildLottery.toc)
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Upload package
+      - name: Upload installable addon folder
         uses: actions/upload-artifact@v4
         with:
-          name: GuildLottery-${{ github.sha }}
-          path: GuildLottery-${{ github.sha }}.zip
+          name: GuildLottery-${{ steps.version.outputs.value }}
+          path: GuildLottery/
           if-no-files-found: error
           retention-days: 90
