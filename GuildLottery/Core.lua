@@ -43,6 +43,10 @@ eventFrame:SetScript("OnEvent", function(_, event, loadedAddon)
 
     GuildLotteryDB = GuildLotteryDB or {}
     CopyDefaults(defaults, GuildLotteryDB)
+    -- Move installations that still have the original default angle to the corrected upper-left position.
+    if GuildLotteryDB.minimap.angle == 220 then
+        GuildLotteryDB.minimap.angle = 135
+    end
     addon.db = GuildLotteryDB
 
     addon:CreateMainFrame()
