@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: Tombola de Guilde
+## Notes: Organisez des tombolas de guilde payées par courrier : achat, validation, tirage au sort et historique.
+## Notes-frFR: Organisez des tombolas de guilde payées par courrier : achat, validation, tirage au sort et historique.
+## Author: Guilde
+## Version: 1.0.0
+## SavedVariables: TombolaGuildeDB
+## IconTexture: Interface\AddOns\TombolaGuilde\Textures\medaillon_minimap.png
+## Category: Guild
+
+Textures.lua
+Core.lua
+Comm.lua
+Mail.lua
+Test.lua
+UI.lua
+Minimap.lua
