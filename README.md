@@ -13,7 +13,7 @@ A World of Warcraft Forever addon (Interface 16001) for organizing guild lotteri
 
 ## Installation
 
-Download the latest **GuildLottery** package from the [Actions artifacts](https://github.com/CCA282/guild-lottery/actions) page, extract the `GuildLottery` folder, and place it in:
+Download the latest version from the [Releases page](https://github.com/CCA282/guild-lottery/releases/latest). Download the `GuildLottery-X.Y.Z.zip` asset, extract it, and place the `GuildLottery` folder in:
 
 ```
 Interface/AddOns/GuildLottery/
@@ -21,9 +21,13 @@ Interface/AddOns/GuildLottery/
 
 The exact game installation path may differ depending on your client.
 
-## Build packages
+## Releases and packaging
 
-Every push to `main` triggers the GitHub Actions packaging workflow. It creates a ZIP containing only the installable `GuildLottery/` addon folder and uploads it as a workflow artifact.
+Every push to `main` triggers the packaging workflow. It creates a single ZIP containing the installable `GuildLottery/` folder and publishes it as a GitHub Release. Releases are listed on the repository homepage and on the [Releases page](https://github.com/CCA282/guild-lottery/releases).
+
+Before pushing a new release, update the `## Version` field in `GuildLottery/GuildLottery.toc` (for example, `1.0.1` to `1.0.2`). Each version must be unique.
+
+The release ZIP contains the `GuildLottery/` folder directly. It does not contain another ZIP file.
 
 ## Project structure
 
