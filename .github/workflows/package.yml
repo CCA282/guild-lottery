@@ -1,4 +1,4 @@
-name: Package Guild Lottery
+name: Package and release Guild Lottery
 
 on:
   push:
@@ -6,11 +6,11 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  package:
-    name: Build addon package
+  release:
+    name: Build and publish addon release
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -18,14 +18,27 @@ jobs:
 
       - name: Read addon version
         id: version
+        shell: bash
         run: |
-          VERSION=$(awk -F': ' '/## Version:/ {print $2}' GuildLottery/GuildLottery.toc)
+          VERSION=$(awk -F': ' '/^## Version:/ {print $2}' GuildLottery/GuildLottery.toc)
+          if [ -z "$VERSION" ]; then
+            echo "Could not read the addon version from GuildLottery.toc"
+            exit 1
+          fi
           echo "value=$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Upload installable addon folder
-        uses: actions/upload-artifact@v4
+      - name: Create installable ZIP
+        run: |
+          mkdir -p dist
+          zip -r "dist/GuildLottery-${{ steps.version.outputs.value }}.zip" GuildLottery
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: GuildLottery-${{ steps.version.outputs.value }}
-          path: GuildLottery/
-          if-no-files-found: error
-          retention-days: 90
+          tag_name: v${{ steps.version.outputs.value }}
+          name: Guild Lottery v${{ steps.version.outputs.value }}
+          target_commitish: ${{ github.sha }}
+          files: dist/GuildLottery-${{ steps.version.outputs.value }}.zip
+          generate_release_notes: true
+          make_latest: true
+          fail_on_unmatched_files: true
