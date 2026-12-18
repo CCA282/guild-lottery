@@ -1,6 +1,6 @@
 local addonName, addon = ...
 
-local FRAME_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\dark-frame-background.jpg"
+local FRAME_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\dark-panel-frame.jpg"
 local PARCHMENT_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\paper-background.jpg"
 local TITLE_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\title-banner.png"
 local MEDALLION_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\minimap-medallion.png"
@@ -16,10 +16,12 @@ function addon:CreateMainFrame()
         return
     end
 
+    -- The frame dimensions and element anchors follow the supplied UI reference.
     local frame = CreateFrame("Frame", "GuildLotteryMainFrame", UIParent)
     frame:SetSize(900, 610)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("DIALOG")
+    frame:SetFrameLevel(20)
     frame:SetClampedToScreen(true)
     frame:EnableMouse(true)
     frame:SetMovable(true)
@@ -38,7 +40,7 @@ function addon:CreateMainFrame()
     parchment:SetTexture(PARCHMENT_TEXTURE)
 
     local titleBanner = frame:CreateTexture(nil, "OVERLAY")
-    titleBanner:SetSize(450, 68)
+    titleBanner:SetSize(480, 68)
     titleBanner:SetPoint("TOP", frame, "TOP", 0, -4)
     titleBanner:SetTexture(TITLE_TEXTURE)
 

@@ -1,7 +1,7 @@
 local addonName, addon = ...
 
 local BUTTON_SIZE = 32
-local OUTER_GAP = 5
+local OUTER_GAP = 12
 local MEDALLION_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\minimap-medallion.png"
 
 local function GetButtonRadius()
@@ -37,9 +37,11 @@ function addon:CreateMinimapButton()
         return
     end
 
-    local button = CreateFrame("Button", "GuildLotteryMinimapButton", Minimap)
+    -- Parent to UIParent, not Minimap: the map's circular mask must not clip the button.
+    local button = CreateFrame("Button", "GuildLotteryMinimapButton", UIParent)
     button:SetSize(BUTTON_SIZE, BUTTON_SIZE)
-    button:SetFrameStrata("MEDIUM")
+    button:SetFrameStrata("HIGH")
+    button:SetFrameLevel((Minimap:GetFrameLevel() or 0) + 10)
     button:SetMovable(true)
     button:EnableMouse(true)
     button:RegisterForDrag("LeftButton")
