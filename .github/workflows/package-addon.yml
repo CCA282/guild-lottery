@@ -1,0 +1,33 @@
+name: Packager l'addon
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Générer le ZIP de l'addon
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Préparer le paquet
+        run: |
+          mkdir -p dist
+          zip -r dist/TombolaGuilde.zip TombolaGuilde \
+            -x "TombolaGuilde/.gitkeep" "TombolaGuilde/Textures/.gitkeep"
+
+      - name: Publier le ZIP comme artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TombolaGuilde
+          path: dist/TombolaGuilde.zip
+          if-no-files-found: error
+          retention-days: 30
