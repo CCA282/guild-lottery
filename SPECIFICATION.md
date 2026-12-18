@@ -1,4 +1,4 @@
-# Tombola de Guilde – Spécification
+# Guild Lottery – Spécification
 
 Version 0.1 · 17 décembre 2026 · Brouillon à valider
 
@@ -82,22 +82,22 @@ L’onglet Historique montre la tombola en cours et les trois dernières clôtur
 
 ## 10. Mode test
 
-`/tombola test` active un mode simulation : droits d’administration, faux joueurs, faux courriers, arrivée instantanée ou tardive, fausse boîte aux lettres et banque de guilde. Aucun or n’est envoyé, rien n’est diffusé à la guilde et les données sont séparées des données réelles. Une bannière « MODE TEST » reste visible.
+La commande `/tombola test` active un mode simulation : droits d’administration, faux joueurs, faux courriers, arrivée instantanée ou tardive, fausse boîte aux lettres et banque de guilde. Aucun or n’est envoyé, rien n’est diffusé à la guilde et les données sont séparées des données réelles. Une bannière « MODE TEST » reste visible.
 
 ## 11. Bouton de minicarte et options
 
-Un petit bouton rond, placé au bord de la minicarte, ouvre et ferme l’addon. Il peut être déplacé autour de la carte et sa position est conservée.
+Un petit bouton rond, placé au bord de la minicarte, ouvre et ferme l'addon. Il peut être déplacé autour de la carte et sa position est conservée.
 
-Dans **Options > AddOns > Tombola de Guilde**, une case « Afficher le bouton sur la minicarte » le masque ou l’affiche. La commande `/tombola` ouvre toujours l’addon.
+Dans **Options > AddOns > Guild Lottery**, une case « Afficher le bouton sur la minicarte » le masque ou l’affiche. La commande `/tombola` ouvre toujours l'addon.
 
 ## 12. Textures personnalisées
 
-L’interface utilise nos propres images, rangées dans `Interface/AddOns/TombolaGuilde/Textures`.
+L’interface utilise les images validées dans `Design/Images/`. Lors de l’implémentation, les ressources nécessaires à l’addon seront intégrées dans `Interface/AddOns/GuildLottery/Textures/`.
 
 - Formats PNG ou JPG (TGA et BLP restent possibles).
 - Largeur et hauteur en puissances de deux (64, 256, 512, 1024…).
 - PNG pour ce qui demande de la transparence (boutons, tickets, icônes, cadres), JPG pour les fonds opaques.
-- L’extension `.png` figure dans le chemin appelé par le code.
+- L’extension du fichier figure dans le chemin appelé par le code.
 - Aucun texte dans les images : les libellés sont écrits par l’addon.
 - Si une image manque, une texture standard du jeu la remplace.
 
