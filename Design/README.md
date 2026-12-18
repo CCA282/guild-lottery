@@ -1,8 +1,8 @@
 # Design et maquettes
 
-Ce dossier regroupe les éléments de conception de l'interface de Guild Lottery.
+Ce dossier regroupe les éléments de conception de l'interface de **Guild Lottery**.
 
 - `Maquettes/` : wireframes, maquettes et prototypes.
-- `Images/` : captures d'écran, références et ressources graphiques.
+- `Images/` : images de conception validées et ressources graphiques de référence.
 
-Les textures utilisées directement par l'addon restent dans `Addon/TombolaGuilde/Textures/`.
+Les images de ce dossier sont conservées comme références. Les copies destinées à l'addon seront intégrées ultérieurement dans `GuildLottery/Textures/`.
