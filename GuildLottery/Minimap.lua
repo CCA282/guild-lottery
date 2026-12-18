@@ -1,12 +1,19 @@
 local addonName, addon = ...
 
 local BUTTON_SIZE = 32
-local MINIMAP_RADIUS = 80
+local OUTER_GAP = 5
+local MEDALLION_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\minimap-medallion.png"
+
+local function GetButtonRadius()
+    return (Minimap:GetWidth() / 2) + (BUTTON_SIZE / 2) + OUTER_GAP
+end
 
 local function UpdateButtonPosition(button)
     local angle = math.rad(addon.db.minimap.angle or 220)
-    local x = math.cos(angle) * MINIMAP_RADIUS
-    local y = math.sin(angle) * MINIMAP_RADIUS
+    local radius = GetButtonRadius()
+    local x = math.cos(angle) * radius
+    local y = math.sin(angle) * radius
+
     button:ClearAllPoints()
     button:SetPoint("CENTER", Minimap, "CENTER", x, y)
 end
@@ -37,11 +44,7 @@ function addon:CreateMinimapButton()
     button:EnableMouse(true)
     button:RegisterForDrag("LeftButton")
     button:RegisterForClicks("LeftButtonUp")
-    button:SetNormalTexture("Interface\\AddOns\\GuildLottery\\Textures\\minimap-icon.png")
-
-    local border = button:CreateTexture(nil, "OVERLAY")
-    border:SetAllPoints()
-    border:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+    button:SetNormalTexture(MEDALLION_TEXTURE)
 
     button:SetScript("OnClick", function()
         addon:ToggleMainWindow()
@@ -53,6 +56,7 @@ function addon:CreateMinimapButton()
 
     button:SetScript("OnDragStop", function(self)
         self:UnlockHighlight()
+
         local centerX, centerY = Minimap:GetCenter()
         local cursorX, cursorY = GetCursorPosition()
         local scale = UIParent:GetEffectiveScale()

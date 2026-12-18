@@ -1,5 +1,10 @@
 local addonName, addon = ...
 
+local FRAME_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\dark-frame-background.jpg"
+local PARCHMENT_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\paper-background.jpg"
+local TITLE_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\title-banner.png"
+local MEDALLION_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\minimap-medallion.png"
+
 local TAB_DEFINITIONS = {
     { id = "lottery", label = "Lottery" },
     { id = "administration", label = "Administration" },
@@ -11,8 +16,8 @@ function addon:CreateMainFrame()
         return
     end
 
-    local frame = CreateFrame("Frame", "GuildLotteryMainFrame", UIParent, "BackdropTemplate")
-    frame:SetSize(760, 520)
+    local frame = CreateFrame("Frame", "GuildLotteryMainFrame", UIParent)
+    frame:SetSize(900, 610)
     frame:SetPoint("CENTER")
     frame:SetFrameStrata("DIALOG")
     frame:SetClampedToScreen(true)
@@ -23,30 +28,24 @@ function addon:CreateMainFrame()
     frame:SetScript("OnDragStop", frame.StopMovingOrSizing)
     frame:Hide()
 
-    frame:SetBackdrop({
-        bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
-        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
-        tile = true,
-        tileSize = 32,
-        edgeSize = 32,
-        insets = { left = 11, right = 12, top = 12, bottom = 11 },
-    })
+    local frameBackground = frame:CreateTexture(nil, "BACKGROUND")
+    frameBackground:SetAllPoints(frame)
+    frameBackground:SetTexture(FRAME_TEXTURE)
 
     local parchment = frame:CreateTexture(nil, "ARTWORK")
-    parchment:SetPoint("TOPLEFT", 22, -54)
-    parchment:SetPoint("BOTTOMRIGHT", -112, 22)
-    parchment:SetTexture("Interface\\AddOns\\GuildLottery\\Textures\\paper-background.jpg")
-    parchment:SetTexCoord(0.02, 0.98, 0.02, 0.98)
+    parchment:SetPoint("TOPLEFT", frame, "TOPLEFT", 25, -60)
+    parchment:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -125, 22)
+    parchment:SetTexture(PARCHMENT_TEXTURE)
 
     local titleBanner = frame:CreateTexture(nil, "OVERLAY")
-    titleBanner:SetSize(430, 64)
+    titleBanner:SetSize(450, 68)
     titleBanner:SetPoint("TOP", frame, "TOP", 0, -4)
-    titleBanner:SetTexture("Interface\\AddOns\\GuildLottery\\Textures\\title-banner.png")
+    titleBanner:SetTexture(TITLE_TEXTURE)
 
     local diceIcon = frame:CreateTexture(nil, "OVERLAY")
-    diceIcon:SetSize(38, 38)
-    diceIcon:SetPoint("TOPLEFT", frame, "TOPLEFT", 27, -18)
-    diceIcon:SetTexture("Interface\\Icons\\INV_Misc_Dice_02")
+    diceIcon:SetSize(42, 42)
+    diceIcon:SetPoint("TOPLEFT", frame, "TOPLEFT", 28, -18)
+    diceIcon:SetTexture(MEDALLION_TEXTURE)
 
     local title = frame:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
     title:SetPoint("CENTER", titleBanner, "CENTER", 0, 1)
@@ -61,8 +60,8 @@ function addon:CreateMainFrame()
     frame.Tabs = {}
     for index, definition in ipairs(TAB_DEFINITIONS) do
         local tab = CreateFrame("Button", nil, frame, "UIPanelButtonTemplate")
-        tab:SetSize(100, 34)
-        tab:SetPoint("TOPLEFT", frame, "TOPRIGHT", -7, -92 - ((index - 1) * 40))
+        tab:SetSize(112, 34)
+        tab:SetPoint("TOPLEFT", frame, "TOPRIGHT", -3, -108 - ((index - 1) * 48))
         tab:SetText(definition.label)
         tab:SetScript("OnClick", function()
             self:SelectTab(definition.id)
