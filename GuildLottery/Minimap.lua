@@ -1,7 +1,7 @@
 local addonName, addon = ...
 
-local BUTTON_SIZE = 32
-local OUTER_GAP = 12
+local BUTTON_SIZE = 34
+local OUTER_GAP = 7
 local MEDALLION_TEXTURE = "Interface\\AddOns\\GuildLottery\\Textures\\minimap-medallion.png"
 
 local function GetButtonRadius()
@@ -9,20 +9,14 @@ local function GetButtonRadius()
 end
 
 local function UpdateButtonPosition(button)
-    local angle = math.rad(addon.db.minimap.angle or 220)
+    local angle = math.rad(addon.db.minimap.angle or 135)
     local radius = GetButtonRadius()
-    local x = math.cos(angle) * radius
-    local y = math.sin(angle) * radius
-
     button:ClearAllPoints()
-    button:SetPoint("CENTER", Minimap, "CENTER", x, y)
+    button:SetPoint("CENTER", Minimap, "CENTER", math.cos(angle) * radius, math.sin(angle) * radius)
 end
 
 function addon:UpdateMinimapButton()
-    if not self.MinimapButton then
-        return
-    end
-
+    if not self.MinimapButton then return end
     if self.db.minimap.hide then
         self.MinimapButton:Hide()
     else
@@ -37,36 +31,28 @@ function addon:CreateMinimapButton()
         return
     end
 
-    -- Parent to UIParent, not Minimap: the map's circular mask must not clip the button.
+    -- UIParent avoids the minimap's circular clipping mask.
     local button = CreateFrame("Button", "GuildLotteryMinimapButton", UIParent)
     button:SetSize(BUTTON_SIZE, BUTTON_SIZE)
     button:SetFrameStrata("HIGH")
     button:SetFrameLevel((Minimap:GetFrameLevel() or 0) + 10)
-    button:SetMovable(true)
     button:EnableMouse(true)
     button:RegisterForDrag("LeftButton")
     button:RegisterForClicks("LeftButtonUp")
-    button:SetNormalTexture(MEDALLION_TEXTURE)
 
-    button:SetScript("OnClick", function()
-        addon:ToggleMainWindow()
-    end)
+    local icon = button:CreateTexture(nil, "ARTWORK")
+    icon:SetAllPoints(button)
+    icon:SetTexture(MEDALLION_TEXTURE)
 
-    button:SetScript("OnDragStart", function(self)
-        self:LockHighlight()
-    end)
-
+    button:SetScript("OnClick", function() addon:ToggleMainWindow() end)
+    button:SetScript("OnDragStart", function(self) self:LockHighlight() end)
     button:SetScript("OnDragStop", function(self)
         self:UnlockHighlight()
-
         local centerX, centerY = Minimap:GetCenter()
         local cursorX, cursorY = GetCursorPosition()
         local scale = UIParent:GetEffectiveScale()
         cursorX, cursorY = cursorX / scale, cursorY / scale
-
-        local dx = cursorX - centerX
-        local dy = cursorY - centerY
-        addon.db.minimap.angle = math.deg(math.atan2(dy, dx))
+        addon.db.minimap.angle = math.deg(math.atan2(cursorY - centerY, cursorX - centerX))
         UpdateButtonPosition(self)
     end)
 

@@ -5,7 +5,7 @@ GuildLottery = addon
 local defaults = {
     minimap = {
         hide = false,
-        angle = 220,
+        angle = 135,
     },
 }
 
