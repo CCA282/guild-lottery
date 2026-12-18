@@ -16,7 +16,7 @@ A World of Warcraft Forever addon (Interface 16001) for organizing guild lotteri
 Download the latest **GuildLottery** package from the [Actions artifacts](https://github.com/CCA282/guild-lottery/actions) page, extract the `GuildLottery` folder, and place it in:
 
 ```
-World of Warcraft/_classic_/Interface/AddOns/GuildLottery/
+Interface/AddOns/GuildLottery/
 ```
 
 The exact game installation path may differ depending on your client.
